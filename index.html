@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mengenal Islam — Artikel, Ebook & Video Kajian</title>
+<meta name="description" content="Kumpulan artikel, ebook, dan video kajian Islam yang dibagikan di grup WhatsApp Mengenal Islam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hijau:#14532d; --hijau-2:#1f6f43; --hijau-muda:#e7f0ea;
+    --krem:#faf7f0; --emas:#b48a3c; --teks:#1f2a24; --abu:#5f6b64; --garis:#e3ddd0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--teks);background:var(--krem);line-height:1.6}
+  a{color:var(--hijau-2)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header.hero{background:var(--hijau);color:#fff;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;inset:0;opacity:.08;pointer-events:none;
+    background-image:radial-gradient(circle at 20px 20px,#fff 2px,transparent 2.5px);background-size:40px 40px}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:relative;z-index:1}
+  .logo{font-family:Amiri,serif;font-size:26px;font-weight:700;letter-spacing:.3px;color:#fff;text-decoration:none}
+  .logo span{color:#e9cf93}
+  .nav a.wa{color:#fff;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.4);padding:8px 14px;border-radius:999px}
+  .nav a.wa:hover{background:rgba(255,255,255,.1)}
+  .hero-body{padding:48px 0 64px;position:relative;z-index:1;max-width:680px}
+  .basmalah{font-family:Amiri,serif;font-size:30px;color:#e9cf93;margin:0 0 10px;text-align:left}
+  .hero h1{font-family:Amiri,serif;font-size:46px;line-height:1.15;margin:0 0 14px}
+  .hero p{margin:0;font-size:17px;opacity:.9}
+
+  .alat{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);padding:16px;
+    margin-top:-32px;position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+    box-shadow:0 8px 24px rgba(20,83,45,.08)}
+  .tab{border:0;background:transparent;font:inherit;font-weight:500;padding:9px 16px;border-radius:999px;cursor:pointer;color:var(--abu)}
+  .tab[aria-pressed="true"]{background:var(--hijau);color:#fff}
+  .tab .n{font-size:12px;opacity:.7;margin-left:4px}
+  .cari{flex:1;min-width:200px;display:flex;gap:8px}
+  .cari input,.cari select{font:inherit;border:1px solid var(--garis);border-radius:10px;padding:9px 12px;background:var(--krem);color:var(--teks)}
+  .cari input{flex:1;min-width:0}
+
+  main.wrap{padding:28px 20px 56px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .kartu{background:#fff;border:1px solid var(--garis);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .kartu .thumb{aspect-ratio:16/9;background:var(--hijau-muda);display:flex;align-items:center;justify-content:center;position:relative}
+  .kartu .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .kartu .thumb .ikon{font-size:44px;opacity:.55}
+  .kartu .thumb .play{position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(20,83,45,.88);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .kartu .isi{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--abu)}
+  .lencana{background:var(--hijau-muda);color:var(--hijau);font-weight:600;padding:2px 9px;border-radius:999px;text-transform:capitalize}
+  .lencana.tema{background:#f5ecd9;color:#7a5a1d}
+  .kartu h3{font-family:Amiri,serif;font-size:22px;line-height:1.25;margin:2px 0 0}
+  .kartu .oleh{font-size:14px;color:var(--abu);margin:0}
+  .kartu p.ring{margin:0;font-size:14.5px;color:#3b4740;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .kartu .aksi{margin-top:auto;padding-top:8px}
+  .btn{display:inline-block;font:inherit;font-weight:600;font-size:14px;border:0;cursor:pointer;text-decoration:none;
+    background:var(--hijau);color:#fff;padding:9px 16px;border-radius:10px}
+  .btn:hover{background:var(--hijau-2)}
+  .btn.off{background:#d9d4c8;color:#6b6658;cursor:default}
+  .kosong{text-align:center;color:var(--abu);padding:48px 0}
+
+  dialog{border:0;border-radius:var(--radius);padding:0;max-width:760px;width:calc(100% - 32px);max-height:88vh}
+  dialog::backdrop{background:rgba(15,30,20,.55)}
+  .dlg-head{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--garis);padding:14px 20px;display:flex;justify-content:space-between;gap:12px;align-items:start}
+  .dlg-head h2{font-family:Amiri,serif;font-size:26px;line-height:1.2;margin:0}
+  .tutup{border:0;background:var(--hijau-muda);color:var(--hijau);font-size:20px;width:36px;height:36px;border-radius:50%;cursor:pointer;flex:none}
+  .dlg-body{padding:18px 22px 26px}
+  .dlg-body .video{aspect-ratio:16/9;width:100%;border:0;border-radius:10px;background:#000}
+  .dlg-body .teks p{margin:0 0 1em;font-size:16.5px}
+
+  footer{background:#0f3d22;color:#cfe0d5;font-size:14px}
+  footer .wrap{padding:28px 20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+  footer a{color:#e9cf93}
+
+  @media (max-width:600px){
+    .hero h1{font-size:36px}
+    .hero-body{padding:32px 0 56px}
+    .nav a.wa{display:none}
+    .alat [role=group]{display:flex;width:100%;overflow-x:auto}
+    .tab{padding:8px 12px;white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="./">Mengenal <span>Islam</span></a>
+      <a class="wa" id="link-wa" href="#" target="_blank" rel="noopener" hidden>Gabung grup WhatsApp</a>
+    </nav>
+    <div class="hero-body">
+      <p class="basmalah" lang="ar" dir="rtl">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <h1>Belajar Islam di atas pemahaman salafush shalih</h1>
+      <p>Kumpulan artikel, ebook, dan video kajian para ustadz yang telah dibagikan di grup WhatsApp Mengenal Islam.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="alat" role="search">
+    <div role="group" aria-label="Jenis materi">
+      <button class="tab" data-jenis="semua" aria-pressed="true">Semua<span class="n" id="n-semua"></span></button>
+      <button class="tab" data-jenis="artikel" aria-pressed="false">Artikel<span class="n" id="n-artikel"></span></button>
+      <button class="tab" data-jenis="ebook" aria-pressed="false">Ebook<span class="n" id="n-ebook"></span></button>
+      <button class="tab" data-jenis="video" aria-pressed="false">Video<span class="n" id="n-video"></span></button>
+    </div>
+    <div class="cari">
+      <input type="search" id="q" placeholder="Cari judul, ustadz, atau tema…" aria-label="Cari materi">
+      <select id="tema" aria-label="Tema"><option value="">Semua tema</option></select>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="kosong" id="kosong" hidden>Belum ada materi yang cocok.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="tahun"></span> Mengenal Islam</div>
+    <div>Materi dibagikan untuk tujuan dakwah. Silakan sebarkan dengan menyebutkan sumbernya.</div>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <div class="dlg-head">
+    <div><div class="meta" id="dlg-meta"></div><h2 id="dlg-judul"></h2></div>
+    <button class="tutup" id="dlg-tutup" aria-label="Tutup">×</button>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<script>
+// Pengaturan: isi dengan tautan undangan grup WhatsApp (kosongkan untuk menyembunyikan tombol).
+const LINK_GRUP_WA = "";
+
+const IKON = { artikel: "📜", ebook: "📕", video: "🎥" };
+let semua = [], jenisAktif = "semua";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function idYoutube(url) {
+  if (!url) return "";
+  const m = String(url).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+  return m ? m[1] : (/^[\w-]{11}$/.test(url) ? url : "");
+}
+function tglIndo(s) {
+  if (!s) return "";
+  const d = new Date(s + "T00:00:00");
+  return isNaN(d) ? s : d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+}
+function metaHtml(k) {
+  return `<span class="lencana">${esc(k.jenis)}</span>` +
+    (k.tema ? `<span class="lencana tema">${esc(k.tema)}</span>` : "") +
+    (k.tanggal ? `<span>${esc(tglIndo(k.tanggal))}</span>` : "");
+}
+
+function kartu(k) {
+  const yt = idYoutube(k.youtube);
+  const thumb = k.jenis === "video" && yt
+    ? `<img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span>`
+    : `<span class="ikon">${IKON[k.jenis] || "📄"}</span>`;
+  let aksi;
+  if (k.jenis === "ebook") {
+    aksi = k.file ? `<a class="btn" href="${esc(k.file)}" target="_blank" rel="noopener">Unduh ebook</a>`
+                  : `<span class="btn off">File belum tersedia</span>`;
+  } else if (k.jenis === "video") {
+    aksi = yt ? `<button class="btn" data-buka="${esc(k.id)}">Tonton kajian</button>`
+              : `<span class="btn off">Video belum tersedia</span>`;
+  } else {
+    aksi = k.isi ? `<button class="btn" data-buka="${esc(k.id)}">Baca artikel</button>`
+         : k.sumber ? `<a class="btn" href="${esc(k.sumber)}" target="_blank" rel="noopener">Baca di sumber</a>`
+         : `<span class="btn off">Belum tersedia</span>`;
+  }
+  return `<article class="kartu">
+    <div class="thumb">${thumb}</div>
+    <div class="isi">
+      <div class="meta">${metaHtml(k)}</div>
+      <h3>${esc(k.judul)}</h3>
+      ${k.oleh ? `<p class="oleh">${esc(k.oleh)}</p>` : ""}
+      ${k.ringkasan ? `<p class="ring">${esc(k.ringkasan)}</p>` : ""}
+      <div class="aksi">${aksi}</div>
+    </div>
+  </article>`;
+}
+
+function tampilkan() {
+  const q = $("#q").value.trim().toLowerCase();
+  const tema = $("#tema").value;
+  const hasil = semua.filter(k =>
+    (jenisAktif === "semua" || k.jenis === jenisAktif) &&
+    (!tema || k.tema === tema) &&
+    (!q || [k.judul, k.oleh, k.tema, k.ringkasan].join(" ").toLowerCase().includes(q))
+  );
+  $("#grid").innerHTML = hasil.map(kartu).join("");
+  $("#kosong").hidden = hasil.length > 0;
+}
+
+function buka(id) {
+  const k = semua.find(x => x.id === id);
+  if (!k) return;
+  $("#dlg-meta").innerHTML = metaHtml(k);
+  $("#dlg-judul").textContent = k.judul;
+  let body = k.oleh ? `<p class="oleh" style="color:var(--abu);margin-top:0">${esc(k.oleh)}</p>` : "";
+  if (k.jenis === "video") {
+    body += `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${idYoutube(k.youtube)}" allow="encrypted-media; picture-in-picture" allowfullscreen title="${esc(k.judul)}"></iframe>`;
+    if (k.ringkasan) body += `<p>${esc(k.ringkasan)}</p>`;
+  } else {
+    body += `<div class="teks">${String(k.isi || "").split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div>`;
+    if (k.sumber) body += `<p><a href="${esc(k.sumber)}" target="_blank" rel="noopener">Sumber asli ↗</a></p>`;
+  }
+  $("#dlg-body").innerHTML = body;
+  $("#dlg").showModal();
+}
+
+function tutup() { $("#dlg-body").innerHTML = ""; $("#dlg").close(); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-buka]"); if (b) buka(b.dataset.buka);
+  const t = e.target.closest(".tab");
+  if (t) {
+    jenisAktif = t.dataset.jenis;
+    document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-pressed", x === t));
+    tampilkan();
+  }
+});
+$("#dlg-tutup").onclick = tutup;
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg")) tutup(); });
+$("#dlg").addEventListener("cancel", () => { $("#dlg-body").innerHTML = ""; });
+$("#q").addEventListener("input", tampilkan);
+$("#tema").addEventListener("change", tampilkan);
+$("#tahun").textContent = new Date().getFullYear();
+if (LINK_GRUP_WA) { const a = $("#link-wa"); a.href = LINK_GRUP_WA; a.hidden = false; }
+
+fetch("data/konten.json", { cache: "no-cache" })
+  .then(r => r.json())
+  .then(data => {
+    semua = data.sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+    for (const j of ["semua", "artikel", "ebook", "video"])
+      $("#n-" + j).textContent = j === "semua" ? semua.length : semua.filter(k => k.jenis === j).length;
+    [...new Set(semua.map(k => k.tema).filter(Boolean))].sort()
+      .forEach(t => $("#tema").insertAdjacentHTML("beforeend", `<option>${esc(t)}</option>`));
+    tampilkan();
+  })
+  .catch(() => { $("#kosong").textContent = "Materi gagal dimuat. Coba muat ulang halaman."; $("#kosong").hidden = false; });
+</script>
+</body>
+</html>
