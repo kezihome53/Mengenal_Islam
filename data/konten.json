@@ -1,0 +1,33 @@
+[
+  {
+    "id": "contoh-artikel-1",
+    "jenis": "artikel",
+    "judul": "Contoh Artikel (ganti dengan materi Anda)",
+    "oleh": "Nama Ustadz / Penulis",
+    "tema": "Aqidah",
+    "tanggal": "2026-12-20",
+    "ringkasan": "Ini entri contoh untuk memperlihatkan tampilan artikel. Hapus atau ganti dengan artikel yang sudah Anda bagikan di grup.",
+    "isi": "Teks lengkap artikel ditulis di sini.\n\nSetiap baris kosong menjadi paragraf baru.",
+    "sumber": ""
+  },
+  {
+    "id": "contoh-ebook-1",
+    "jenis": "ebook",
+    "judul": "Contoh Ebook (ganti dengan materi Anda)",
+    "oleh": "Nama Penulis",
+    "tema": "Fiqih",
+    "tanggal": "2026-12-18",
+    "ringkasan": "Ini entri contoh untuk ebook. Isi \"file\" dengan alamat PDF, misalnya ebook/nama-file.pdf atau tautan Google Drive.",
+    "file": ""
+  },
+  {
+    "id": "contoh-video-1",
+    "jenis": "video",
+    "judul": "Contoh Video Kajian (ganti dengan materi Anda)",
+    "oleh": "Nama Ustadz",
+    "tema": "Akhlak",
+    "tanggal": "2026-12-15",
+    "ringkasan": "Ini entri contoh untuk video. Isi \"youtube\" dengan tautan video YouTube kajian.",
+    "youtube": ""
+  }
+]
