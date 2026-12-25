@@ -11,10 +11,14 @@ Pemilik berkomunikasi dalam Bahasa Indonesia dan bukan programmer: jelaskan deng
   File ini juga ditulis oleh bot lewat GitHub API — jaga formatnya (array JSON, indentasi 2 spasi).
 - `bot/worker.js` — Cloudflare Worker satu file tanpa dependensi (ditempel manual di dashboard Cloudflare, jadi jangan tambah import/npm).
 - `bot/PANDUAN.md` — panduan penyiapan untuk pemilik; perbarui bila perilaku bot berubah.
+- `bot-grup/` — bot grup otomatis (cara yang dipilih pemilik): Node + Baileys (tidak resmi), ikut jadi anggota grup
+  WhatsApp satu arah, hanya membaca. `proses.js` = penyaring (tanpa Baileys, bisa dites), `index.js` = koneksi WhatsApp.
+  Memakai ulang fungsi pengelompokan/penyimpanan dari `bot/worker.js`. Panduan: `bot-grup/PANDUAN.md`.
 - `kebijakan-privasi.html` — dibutuhkan Meta untuk app WhatsApp.
 
 ## Perintah
 - Tes bot: `node bot/test.mjs` (WhatsApp & GitHub disimulasikan, tanpa jaringan).
+- Tes bot grup: `cd bot-grup && npm install && node test.mjs`.
 - Pratinjau website: `python3 -m http.server` lalu buka http://localhost:8000 (fetch tidak jalan dari file://).
 
 ## Gaya
