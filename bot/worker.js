@@ -15,7 +15,7 @@
 
 const GRAPH = "https://graph.facebook.com/v21.0";
 const KONTEN_PATH = "data/konten.json";
-const MAKS_EBOOK_MB = 25;
+export const MAKS_EBOOK_MB = 25;
 
 export default {
   async fetch(request, env, ctx) {
@@ -154,7 +154,7 @@ function tanggal(m) {
   return new Date(t.getTime() + 7 * 3600e3).toISOString().slice(0, 10);
 }
 
-function idEntri(m) {
+export function idEntri(m) {
   return "wa-" + String(m.id || Date.now()).replace(/[^\w-]/g, "").slice(-24);
 }
 
@@ -192,22 +192,29 @@ export function entriDariTeks(teksAsli, m) {
 
 async function entriDariDokumen(m, env) {
   const d = m.document;
-  const nama = d.filename || "ebook.pdf";
-  if (!/pdf/i.test(d.mime_type || "") && !/\.pdf$/i.test(nama)) {
-    return "Saat ini bot hanya menyimpan file *PDF* sebagai ebook.";
-  }
-  const { label, teks } = ambilLabel(d.caption || "");
-  const judul = potong(bersihkanFormat(teks.split("\n")[0] || "") || nama.replace(/\.pdf$/i, "").replace(/[_-]+/g, " "), 140);
+  if (!pdfKah(d.mime_type, d.filename)) return "Saat ini bot hanya menyimpan file *PDF* sebagai ebook.";
 
   // Unduh file dari WhatsApp.
   const info = await fetchJson(`${GRAPH}/${d.id}`, { headers: { Authorization: `Bearer ${env.WA_TOKEN}` } });
-  if (info.file_size && info.file_size > MAKS_EBOOK_MB * 1024 * 1024) {
-    return `File terlalu besar (maks ${MAKS_EBOOK_MB} MB). Unggah ke Google Drive lalu kirim link-nya beserta judul.`;
-  }
+  if (info.file_size && info.file_size > MAKS_EBOOK_MB * 1024 * 1024) return PESAN_TERLALU_BESAR;
   const r = await fetch(info.url, { headers: { Authorization: `Bearer ${env.WA_TOKEN}` } });
   if (!r.ok) throw new Error(`Unduh media gagal: ${r.status}`);
-  const bytes = new Uint8Array(await r.arrayBuffer());
+  return entriEbook(env, m, new Uint8Array(await r.arrayBuffer()), d.filename, d.caption);
+}
 
+export const PESAN_TERLALU_BESAR =
+  `File terlalu besar (maks ${MAKS_EBOOK_MB} MB). Unggah ke Google Drive lalu kirim link-nya beserta judul.`;
+
+export function pdfKah(mime, nama) {
+  return /pdf/i.test(mime || "") || /\.pdf$/i.test(nama || "");
+}
+
+// Simpan file PDF ke repo (folder ebook/) dan kembalikan entri ebook-nya.
+// `m` cukup berisi { id, timestamp }.
+export async function entriEbook(env, m, bytes, namaFile, caption) {
+  const nama = namaFile || "ebook.pdf";
+  const { label, teks } = ambilLabel(caption || "");
+  const judul = potong(bersihkanFormat(teks.split("\n")[0] || "") || nama.replace(/\.pdf$/i, "").replace(/[_-]+/g, " "), 140);
   const slug = judul.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_-]+/g, "-").slice(0, 60) || "ebook";
   const path = `ebook/${tanggal(m)}-${slug}-${String(m.id || "").slice(-6).replace(/\W/g, "")}.pdf`;
   await simpanFile(env, path, keBase64(bytes), `Tambah file ebook: ${judul}`);
